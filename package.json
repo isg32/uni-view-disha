@@ -8,20 +8,27 @@
     "dev:full": "vercel dev",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "tsc -p tsconfig.server.json --noEmit false --outDir .test-build && node scripts/privacy-check.mjs",
+    "db:migrate": "node --env-file=.env.local db/migrate.mjs",
+    "import:sheets": "tsc -p tsconfig.server.json --noEmit false --outDir .test-build && node --env-file=.env.local scripts/import-xlsx.mjs"
   },
   "dependencies": {
+    "@clerk/backend": "^3.36.0",
     "@clerk/clerk-react": "^5.61.5",
     "@types/papaparse": "^5.5.2",
     "papaparse": "^5.5.3",
+    "pg": "^8.23.1",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
     "react-router-dom": "^7.14.1",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^9.39.4",
     "@types/node": "^24.12.2",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vercel/node": "^5.7.12",

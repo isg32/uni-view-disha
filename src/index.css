@@ -508,3 +508,27 @@ tbody tr:last-child td { border-bottom: none; }
 }
 .sheet-tab:hover { background: var(--bg-card-h); color: var(--accent-2); }
 .sheet-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ── Segments, forms, modal ──────────────────── */
+.segment-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.segment { min-width: 0; }
+.segment-list { max-height: 240px; overflow-y: auto; }
+.segment-row { display: flex; gap: 8px; align-items: center; padding: 4px 0; font-size: 13px; cursor: pointer; }
+.segment-row span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: flex; align-items: center; justify-content: center; z-index: 200; }
+.modal { width: 440px; max-width: 95vw; text-align: center; }
+a.nav-item { text-decoration: none; }
+
+/* ── Phones: sidebar becomes a top bar ───────── */
+@media (max-width: 760px) {
+  .app-shell { flex-direction: column; }
+  .sidebar { position: static; width: 100%; min-height: 0; height: auto; }
+  .sidebar-logo { padding: 12px; }
+  .sidebar-nav { display: flex; flex-direction: row; overflow-x: auto; padding: 8px; flex: none; }
+  .sidebar-nav .nav-item { width: auto; white-space: nowrap; }
+  .sidebar-nav:empty { display: none; }
+  .sidebar-footer { padding: 8px; }
+  .main-content { margin-left: 0; padding: 16px; min-width: 0; }
+  .table-wrap { overflow-x: auto; }
+}

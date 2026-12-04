@@ -1,7 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { SignIn, useAuth, useUser } from '@clerk/clerk-react'
 import AdminLayout from './pages/admin/AdminLayout'
-import UserDashboard from './pages/UserDashboard'
+import PartnerDashboard from './pages/partner/PartnerDashboard'
 import ProtectedRoute from './components/ProtectedRoute'
 
 function LoginPage() {
@@ -15,6 +15,12 @@ function LoginPage() {
       </div>
     </div>
   )
+}
+
+/** Admins have no partner view; send them to their panel. */
+function PartnerOnly() {
+  const { user } = useUser()
+  return user?.publicMetadata.role === 'admin' ? <Navigate to="/admin" replace /> : <PartnerDashboard />
 }
 
 function RootRedirect() {
@@ -50,7 +56,7 @@ export default function App() {
         path="/dashboard"
         element={
           <ProtectedRoute>
-            <UserDashboard />
+            <PartnerOnly />
           </ProtectedRoute>
         }
       />
